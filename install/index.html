@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#166534">
+<title>الجودة الذكية SQ — تنصيب التطبيق</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الجودة الذكية">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:linear-gradient(165deg,#0f3d22,#166534);color:#fff;font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+main{max-width:460px;margin:0 auto;padding:40px 22px;text-align:center}
+img{width:104px;height:104px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+h1{margin:18px 0 4px;font-size:26px}
+p{margin:0 0 18px;opacity:.92}
+button,a.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:inherit;font-size:18px;font-weight:700;cursor:pointer;text-decoration:none;margin-bottom:12px}
+#install{background:#fff;color:#0f3d22}
+#install[disabled]{opacity:.55}
+a.btn{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);font-weight:400;font-size:16px}
+.card{background:rgba(255,255,255,.1);border-radius:16px;padding:16px;text-align:right;font-size:15px;margin-top:8px}
+.card b{display:block;margin-bottom:4px}
+ol{margin:0;padding-inline-start:20px}
+.hide{display:none}
+small{display:block;margin-top:18px;opacity:.75;font-size:13px}
+</style>
+</head>
+<body>
+<main id="go" class="hide"><img src="../icons/icon-192.png" alt=""><h1>الجودة الذكية SQ</h1><p>جارٍ الفتح…</p></main>
+<main id="page" class="hide">
+  <img src="../icons/icon-192.png" alt="">
+  <h1>الجودة الذكية SQ</h1>
+  <p>صوّر الكتاب الرسمي، فيُسمّى بموضوعه ويُحفظ في مجلد تصنيفه داخل Google Drive الخاص بك.</p>
+  <button id="install" disabled>نصّب التطبيق</button>
+  <a class="btn" id="open">افتحه بدون تنصيب</a>
+  <div class="card" id="how">
+    <b id="howT">إن لم يعمل زر التنصيب</b>
+    <ol id="howL">
+      <li>افتح هذه الصفحة في Chrome.</li>
+      <li>اضغط النقاط الثلاث أعلى الشاشة.</li>
+      <li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+    </ol>
+  </div>
+  <div class="card">
+    <b>عند أول فتح</b>
+    <ol>
+      <li>ادخل بحسابك الجامعي (uokufa.edu.iq).</li>
+      <li>اضغط Review permissions ثم Allow، مرة واحدة فقط.</li>
+      <li>اضغط «صوّر الكتاب».</li>
+    </ol>
+  </div>
+  <small>لحسابات جامعة الكوفة. كتبك تبقى في Drive الخاص بك.</small>
+</main>
+<script>
+var APP = "https://script.google.com/a/macros/uokufa.edu.iq/s/AKfycbxOTdcJF5gSlD8ucRfiuDzaeFn4pBbagfbve8xAo14bKivs5dVu-tpFNmWPeVp_X1Ozug/exec";
+var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+var launched = /[?&]app=1/.test(location.search);
+if (standalone || launched) {
+  document.getElementById("go").className = "";
+  location.replace(APP);
+} else {
+  document.getElementById("page").className = "";
+  document.getElementById("open").href = APP;
+  var btn = document.getElementById("install"), ev = null;
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    document.getElementById("howT").textContent = "على iPhone";
+    document.getElementById("howL").innerHTML = "<li>افتح هذه الصفحة في Safari.</li><li>اضغط زر المشاركة.</li><li>اختر «إضافة إلى الشاشة الرئيسية».</li>";
+    btn.className = "hide";
+  }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ev = e; btn.disabled = false; });
+  btn.onclick = function () { if (!ev) return; ev.prompt(); ev.userChoice.then(function (c) { if (c.outcome === "accepted") { btn.textContent = "نُصّب التطبيق"; btn.disabled = true; } ev = null; }); };
+  window.addEventListener("appinstalled", function () { btn.textContent = "نُصّب التطبيق. افتحه من شاشتك الرئيسية"; btn.disabled = true; });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+}
+</script>
+</body>
+</html>
