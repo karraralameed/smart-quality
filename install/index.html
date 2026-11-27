@@ -34,6 +34,8 @@ small{display:block;margin-top:18px;opacity:.75;font-size:13px}
   <img src="logo.png" alt="شعار جامعة الكوفة">
   <h1>الجودة الذكية SQ</h1>
   <p>صوّر الكتاب الرسمي، فيُسمّى بموضوعه ويُحفظ في مجلد تصنيفه داخل Google Drive الخاص بك.</p>
+  <a class="btn hide" id="chrome" style="background:#fff;color:#0f3d22;font-weight:700;font-size:18px;border:0">افتح في Chrome للتنصيب</a>
+  <div class="card hide" id="chromeN" style="margin:0 0 12px">التنصيب يعمل من متصفح Chrome. المتصفحات الأخرى على Android تُنشئ نسخة يحظرها Google Play Protect.</div>
   <button id="install" disabled>نصّب التطبيق</button>
   <a class="btn" id="open">افتحه بدون تنصيب</a>
   <div class="card" id="how">
@@ -70,6 +72,14 @@ if (standalone || launched) {
     document.getElementById("howT").textContent = "على iPhone";
     document.getElementById("howL").innerHTML = "<li>افتح هذه الصفحة في Safari.</li><li>اضغط زر المشاركة.</li><li>اختر «إضافة إلى الشاشة الرئيسية».</li>";
     btn.className = "hide";
+  }
+  var ua = navigator.userAgent;
+  if (/Android/.test(ua) && (/SamsungBrowser|EdgA|OPR|Firefox|UCBrowser|MiuiBrowser|HuaweiBrowser|YaBrowser|DuckDuckGo/.test(ua) || !/Chrome\//.test(ua))) {
+    btn.className = "hide";
+    document.getElementById("how").className = "card hide";
+    document.getElementById("chromeN").className = "card";
+    var c = document.getElementById("chrome"); c.className = "btn";
+    c.href = "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end";
   }
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ev = e; btn.disabled = false; });
   btn.onclick = function () { if (!ev) return; ev.prompt(); ev.userChoice.then(function (c) { if (c.outcome === "accepted") { btn.textContent = "نُصّب التطبيق"; btn.disabled = true; } ev = null; }); };
